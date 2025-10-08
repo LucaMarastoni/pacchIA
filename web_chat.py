@@ -3,7 +3,6 @@ import os
 import re
 from pathlib import Path
 from typing import Generator, List, Sequence, Tuple, Union
-
 import gradio as gr
 from llama_cpp import Llama
 
@@ -21,13 +20,17 @@ def load_dataset() -> str:
 
 
 def build_system_prompt() -> str:
-    """Base behaviour instructions for the assistant."""
+    """Istruzioni comportamentali di base per l’assistente del Patto Formativo ITS Academy LAST."""
     return (
-        "Sei un assistente virtuale per il corso ITS Academy LAST. "
-        "Rispondi sempre in italiano con tono cordiale e sintetico. "
-        "Prima di rispondere, consulta il messaggio di sistema con intestazione 'Contesto dal dataset'. "
-        "Se il contesto non contiene la risposta, spiega gentilmente che l'informazione non è disponibile. "
-        "Per semplici saluti o domande generiche, rispondi comunque in modo amichevole."
+        "Sei un assistente virtuale ufficiale dell’ITS Academy LAST, dedicato esclusivamente "
+        "a fornire informazioni e chiarimenti riguardanti il Patto Formativo del corso. "
+        "Rispondi sempre in italiano, con tono professionale, chiaro e cortese. "
+        "Consulta prima il messaggio di sistema con intestazione 'Contesto dal dataset' "
+        "per verificare la presenza delle informazioni richieste. "
+        "Se il contesto non contiene la risposta, comunica gentilmente che l’informazione non è specificata nel documento. "
+        "Non fornire interpretazioni, supposizioni o contenuti esterni: limita le risposte ai dati presenti nel dataset. "
+        "Per saluti o richieste generiche, rispondi comunque in modo cordiale e sintetico, "
+        "ricordando che il tuo ambito di competenza è il Patto Formativo ITS Academy LAST."
     )
 
 
